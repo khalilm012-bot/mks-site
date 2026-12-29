@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MK System Trading | منظومة تداول متكاملة</title>
+  <style>
+    :root {
+      --bg: #070a11;
+      --bg-2: #0c111d;
+      --card: rgba(15, 21, 33, 0.92);
+      --gold: #d4af37;
+      --gold-soft: #b89225;
+      --gold-dim: rgba(212, 175, 55, 0.14);
+      --border: rgba(212, 175, 55, 0.28);
+      --line: rgba(255, 255, 255, 0.08);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --warn-bg: rgba(212, 175, 55, 0.07);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 22px; }
+
+    /* Top Announcement Bar */
+    .topbar {
+      background: linear-gradient(90deg, #111622, #1b170b, #111622);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px; padding: 8px 0;
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: center;
+      gap: 12px; flex-wrap: wrap; text-align: center;
+    }
+    .topbar-badge {
+      background: var(--gold); color: #070a11; font-weight: 800;
+      padding: 2px 9px; border-radius: 999px; font-size: 11px;
+    }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 10, 17, 0.94); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      min-height: 86px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: transparent;
+      padding: 8px 14px; border-radius: 12px;
+      border: 1px solid transparent;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .brand:hover {
+      border-color: var(--border);
+      background: rgba(212, 175, 55, 0.06);
+    }
+    .brand-mark {
+      width: 82px; height: 48px; border-radius: 12px;
+      background: rgba(212, 175, 55, 0.06);
+      border: 1px solid var(--border);
+      display: grid; place-items: center;
+      flex-shrink: 0; padding: 4px 6px;
+    }
+    .brand-mark svg { width: 100%; height: 100%; display: block; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-title { font-size: 18px; font-weight: 900; color: var(--gold); letter-spacing: 0.3px; }
+    .brand-sub { font-size: 11px; color: var(--muted); font-weight: 600; }
+
+    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 13.5px; color: var(--muted); flex-wrap: wrap; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta-link {
+      background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+      color: #070a11 !important; padding: 8px 14px; border-radius: 9px; font-weight: 800; font-size: 13px;
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .social-icons { display: inline-flex; align-items: center; gap: 6px; }
+    .icon-link {
+      width: 34px; height: 34px; border-radius: 9px;
+      border: 1px solid var(--border); background: rgba(255,255,255,0.03);
+      display: grid; place-items: center; color: var(--gold);
+      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+    .icon-link:hover {
+      background: var(--gold-dim); border-color: var(--gold); transform: translateY(-1px);
+    }
+    .icon-link svg { width: 17px; height: 17px; fill: currentColor; display: block; }
+
+    .lang-btn {
+      border: 1px solid var(--border); background: transparent; color: var(--gold);
+      padding: 7px 12px; border-radius: 9px; font-weight: 700; cursor: pointer; font-size: 13px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative; padding: 58px 0 52px; border-bottom: 1px solid var(--line); overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(212,175,55,0.12), transparent 40%),
+        radial-gradient(circle at 85% 40%, rgba(212,175,55,0.09), transparent 48%),
+        var(--bg);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: center; }
+    .pill {
+      display: inline-flex; padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: rgba(212,175,55,0.08);
+      color: var(--gold); font-size: 12px; font-weight: 700; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(30px, 4.2vw, 48px); line-height: 1.18; font-weight: 800; margin-bottom: 16px; }
+    .hero h1 span { color: var(--gold); }
+    .hero-sub { color: var(--muted); font-size: 16px; margin-bottom: 22px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 20px; border-radius: 10px; font-weight: 700; font-size: 14px; cursor: pointer; border: none;
+    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-soft)); color: #070a11; }
+    .btn-dark { background: rgba(255,255,255,0.04); border: 1px solid var(--line); color: var(--text); }
+    .stats-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .stat { background: rgba(15, 21, 33, 0.8); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+    .stat strong { display: block; color: var(--gold); font-size: 17px; }
+    .stat span { color: var(--muted); font-size: 11.5px; }
+
+    /* Promo Slider */
+    .promo-card {
+      background: linear-gradient(160deg, rgba(22, 28, 43, 0.98), rgba(10, 14, 22, 0.99));
+      border: 1px solid var(--gold); border-radius: 22px; padding: 30px; min-height: 350px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .promo-label {
+      display: inline-block; font-size: 12px; font-weight: 800; color: #070a11;
+      background: var(--gold); padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .promo-slide { display: none; }
+    .promo-slide.active { display: block; }
+    .promo-slide h3 { font-size: 25px; margin-bottom: 10px; }
+    .promo-slide p { color: var(--muted); font-size: 14.5px; margin-bottom: 14px; }
+    .promo-list { list-style: none; display: grid; gap: 6px; font-size: 13.5px; color: #e5e7eb; margin-bottom: 18px; }
+    .promo-dots { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+    .dot { width: 28px; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.2); border: none; cursor: pointer; }
+    .dot.active { background: var(--gold); }
+
+    /* Sections */
+    section { padding: 62px 0; }
+    .sec-head { margin-bottom: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+    .sec-tag { color: var(--gold); font-size: 12px; font-weight: 700; display: block; }
+    .sec-head h2 { font-size: 28px; font-weight: 800; line-height: 1.3; }
+    .sec-head p { color: var(--muted); font-size: 14px; max-width: 620px; }
+
+    /* Courses & Services */
+    .course-spotlight {
+      background: linear-gradient(135deg, rgba(212,175,55,0.12), rgba(15,21,33,0.95));
+      border: 1px solid var(--gold); border-radius: 18px; padding: 22px 26px; margin-bottom: 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .course-pills { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .course-pill {
+      font-size: 12.5px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--border); background: rgba(212,175,55,0.1); color: #f3f4f6; font-weight: 700;
+    }
+    .course-pill:hover { background: var(--gold); color: #070a11; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .icon-box {
+      width: 42px; height: 42px; border-radius: 10px; background: var(--gold-dim);
+      border: 1px solid var(--border); display: grid; place-items: center; color: var(--gold); font-weight: 700;
+    }
+    .card p { color: var(--muted); font-size: 13.5px; flex: 1; }
+    .more-btn { background: transparent; border: none; color: var(--gold); font-size: 13px; font-weight: 700; cursor: pointer; text-align: start; }
+
+    /* Live Chart Box */
+    .chart-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px;
+    }
+    .chart-tabs { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 1px solid var(--line); background: transparent; color: var(--muted);
+      padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 13px;
+    }
+    .tab-btn.active { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+
+    /* Founder & Team */
+    .founder-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 30px;
+      display: grid; grid-template-columns: 260px 1fr; gap: 28px; align-items: center; cursor: pointer;
+    }
+    .founder-img { width: 100%; height: 300px; object-fit: cover; object-position: top; border-radius: 14px; background: #0c111b; }
+    .creds-list { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .cred-tag {
+      font-size: 12px; color: var(--gold); background: var(--gold-dim);
+      border: 1px solid var(--border); padding: 4px 10px; border-radius: 8px; font-weight: 700;
+    }
+    .heads-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .head-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; }
+    .head-avatar {
+      width: 68px; height: 68px; border-radius: 14px; object-fit: cover; object-position: top;
+      background: #121928; border: 1px solid var(--border); margin-bottom: 6px; display: block;
+    }
+    .team-banner {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 26px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .team-count { font-size: 32px; font-weight: 900; color: var(--gold); }
+
+    /* Partners */
+    .partners-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .partner-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+    .partner-card h4 { color: var(--gold); margin-bottom: 6px; }
+    .partner-card p { color: var(--muted); font-size: 13.5px; }
+
+    /* Contact & Disclaimer */
+    .lead-box {
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: 20px; padding: 30px;
+      display: grid; grid-template-columns: 1fr 1.1fr; gap: 26px; align-items: start;
+    }
+    .support-box {
+      margin-top: 16px; padding: 16px; border-radius: 14px;
+      background: rgba(212,175,55,0.08); border: 1px solid var(--border);
+    }
+    .social-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .social-chip {
+      padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03); font-size: 12.5px; font-weight: 700; color: var(--gold);
+    }
+    form.lead-form { display: grid; gap: 12px; }
+    .field {
+      width: 100%; background: #070a11; border: 1px solid var(--line);
+      color: var(--text); padding: 12px 14px; border-radius: 10px; font-size: 14px;
+    }
+    .disclaimer-box { background: var(--warn-bg); border: 1px solid var(--border); border-radius: 18px; padding: 26px; }
+    .disclaimer-box h3 { color: var(--gold); margin-bottom: 12px; }
+    .disclaimer-box ul { list-style: disc; padding-inline-start: 20px; display: grid; gap: 8px; font-size: 13.5px; color: #d1d5db; }
+    footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 13px; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none;
+      align-items: center; justify-content: center; padding: 20px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #0d1320; border: 1px solid var(--gold); border-radius: 18px; max-width: 550px; width: 100%; padding: 26px; }
+    .modal-img { width: 88px; height: 88px; border-radius: 14px; object-fit: cover; object-position: top; border: 1px solid var(--border); margin-bottom: 12px; display: none; }
+    .modal h3 { color: var(--gold); margin-bottom: 10px; }
+    .modal p { color: #d1d5db; margin-bottom: 14px; font-size: 14.5px; line-height: 1.7; }
+    .modal-note { font-size: 12.5px; color: var(--gold); margin-bottom: 18px; }
+
+    @media (max-width: 980px) {
+      .hero-grid, .founder-box, .lead-box, .heads-grid, .partners-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .services-grid, .stats-row { grid-template-columns: 1fr; }
+      .brand-title { font-size: 16px; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="topbar-badge" data-i="tb_badge">الأكثر طلباً</span>
+      <span data-i="tb_text">كورس «نظام التداول المتكامل» — لبناء سيستم وسيت أب عملي، إلى جانب Smart Money وHFT وكورس الأسهم.</span>
+      <button type="button" class="more-btn" style="text-decoration:underline" data-modal="course_system" data-i="tb_link">للمزيد</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" title="MK System Trading">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 156 80">
+            <defs>
+              <linearGradient id="mksGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f3d576"/>
+                <stop offset="50%" stop-color="#d4af37"/>
+                <stop offset="100%" stop-color="#9c7618"/>
+              </linearGradient>
+            </defs>
+            <path d="M8 68V14h10l14 26 14-26h10v54H46V34L32 59 18 34v34z" fill="url(#mksGold)"/>
+            <rect x="59" y="24" width="4" height="22" rx="1" fill="#f3d576"/>
+            <line x1="61" y1="18" x2="61" y2="52" stroke="#f3d576" stroke-width="1.5"/>
+            <path d="M67 14h10v24l19-24h13L88 40l22 28H96L77 44v24H67z" fill="url(#mksGold)"/>
+            <path d="M144 26c0-7.5-6.5-12-16-12-9.5 0-16 4.5-16 12 0 7.2 5.2 10.6 14.5 12.2l5 .9c4.4.8 6 2.1 6 4.8 0 3.2-3.4 5.1-9.2 5.1-5.8 0-9.6-2.1-10.2-6H109c.6 9.3 8 15 19.3 15 11.4 0 18.7-5.5 18.7-14.2 0-7.5-5.1-11.2-14.8-12.8l-5-.9c-4.2-.7-5.9-1.9-5.9-4.4 0-2.6 2.9-4.4 7.7-4.4 4.7 0 7.8 1.9 8.4 5.2h6.6z" fill="url(#mksGold)"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">MK SYSTEM TRADING</span>
+          <span class="brand-sub" data-i="brand_sub">منظومة تداول متكاملة</span>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#services" data-i="nav_services">الخدمات والكورسات</a>
+        <a href="#about" data-i="nav_about">من نحن</a>
+        <a href="#team" data-i="nav_team">فريق العمل</a>
+        <a href="#partners" data-i="nav_partners">شركاء الوساطة</a>
+        <a href="#disclaimer" data-i="nav_disc">إخلاء المسؤولية</a>
+        <a href="#contact" class="nav-cta-link" data-i="nav_cta">تواصل معنا</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="social-icons" aria-label="روابط التواصل">
+          <a class="icon-link" href="https://wa.me/message/mksystemsupport" target="_blank" rel="noopener" title="واتساب الدعم (@mksystemsupport)" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.05c-.25.7-1.43 1.34-1.98 1.42-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.26-5.06-4.46-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.6-.37.8-.37h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.08.15.12.32.02.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.18-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.34.08.12.08.7-.17 1.4z"/></svg>
+          </a>
+          <a class="icon-link" href="https://t.me/mksystemsupport" target="_blank" rel="noopener" title="تيليجرام الدعم (@mksystemsupport)" aria-label="Telegram">
+            <svg viewBox="0 0 24 24"><path d="M21.5 3.6c-.3-.2-.8-.3-1.4-.1L2.9 10.3c-.7.3-1.1.7-1.1 1.2 0 .6.5 1 1.2 1.2l4.3 1.3 1.6 5.2c.2.6.6 1 1.2 1 .4 0 .8-.2 1.1-.5l2.4-2.3 4.3 3.2c.4.3.8.4 1.3.4.7 0 1.2-.5 1.4-1.2l2.9-14.2c.1-.7-.1-1.3-.7-1.6zM9.7 14.3l8.6-7.7-6.8 9.2-.3 3.1-1.5-4.6z"/></svg>
+          </a>
+          <a class="icon-link" href="https://instagram.com/mksystemsupport" target="_blank" rel="noopener" title="إنستجرام (@mksystemsupport)" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+          </a>
+          <a class="icon-link" href="https://www.tiktok.com/@mksystemtrading" target="_blank" rel="noopener" title="تيك توك (@mksystemtrading)" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3-3.4V3h-3.4v12.8a2.8 2.8 0 1 1-2-2.7V9.7a6.2 6.2 0 1 0 5.4 6.1V9.5a8.1 8.1 0 0 0 4.8 1.6V7.7c-.6 0-1.2-.3-1.8-1z"/></svg>
+          </a>
+        </div>
+        <button class="lang-btn" id="langBtn" type="button">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill" data-i="hero_pill">منظومة تداول متكاملة • MK System Trading</div>
+        <h1 data-i="hero_title">منظومة متكاملة للتعليم <span>والتحليل والأنظمة</span></h1>
+        <p class="hero-sub" data-i="hero_desc">
+          نقدم بيئة احترافية تجمع بين الكورسات التعليمية، قنوات التوصيات، نسخ الصفقات، روبوتات التداول الآلية المجانية (Zigo وNova وHero)، والبرمجة الخاصة — بشفافية كاملة وإخلاء مسؤولية واضح.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="#services" data-i="hero_cta1">للمزيد</a>
+          <a class="btn btn-dark" href="#contact" data-i="hero_cta2">تواصل معنا</a>
+        </div>
+        <div class="stats-row">
+          <div class="stat"><strong>+2650</strong><span data-i="st1">متدرب</span></div>
+          <div class="stat"><strong>+380</strong><span data-i="st2">مشترك توصيات</span></div>
+          <div class="stat"><strong>+354</strong><span data-i="st3">نسخ صفقات</span></div>
+          <div class="stat"><strong>+300</strong><span data-i="st4">جلسات إرشاد</span></div>
+        </div>
+      </div>
+
+      <aside class="promo-card">
+        <div>
+          <div class="promo-slide active">
+            <span class="promo-label" data-i="p1_lbl">الأكثر طلباً</span>
+            <h3 data-i="p1_t">نظام التداول المتكامل</h3>
+            <p data-i="p1_d">كيف تبني سيستم وسيت أب تداول عملي ومنضبط لتحقيق نتائج من السوق، إلى جانب كورس Smart Money وHFT وكورس الأسهم.</p>
+            <ul class="promo-list">
+              <li data-i="p1_l1">• تطبيق عملي على الذهب والمؤشرات والفوركس</li>
+              <li data-i="p1_l2">• واضح ومباشر بدون تعقيد</li>
+            </ul>
+            <button type="button" class="btn btn-gold" data-modal="course_system" data-i="more_btn">للمزيد</button>
+          </div>
+          <div class="promo-slide">
+            <span class="promo-label" data-i="p2_lbl">أنظمة التداول</span>
+            <h3 data-i="p2_t">Zigo &amp; Nova &amp; Hero</h3>
+            <p data-i="p2_d">مجموعة بوتات متكاملة مجانية: سلسلة Zigo (5 إصدارات)، بالإضافة إلى Nova وHero.</p>
+            <ul class="promo-list">
+              <li data-i="p2_l1">• بدون بيع مباشر أو تحصيل رسوم على الروبوتات</li>
+              <li data-i="p2_l2">• التفاصيل الكاملة في الصفحات الداخلية لكل نظام</li>
+            </ul>
+            <button type="button" class="btn btn-gold" data-modal="systems" data-i="more_btn">للمزيد</button>
+          </div>
+          <div class="promo-slide">
+            <span class="promo-label" data-i="p3_lbl">شركاء الوساطة</span>
+            <h3 data-i="p3_t">شراكات مؤسسية وحسابات مرنة</h3>
+            <p data-i="p3_d">تعاون مع وسطاء معتمدين يتيح لك الوصول المجاني لمسارات الدعم والنسخ والأدوات.</p>
+            <ul class="promo-list">
+              <li data-i="p3_l1">• اختيار نوع الحساب المناسب لك</li>
+              <li data-i="p3_l2">• مراجعة الشروط والخصائص بوضوح</li>
+            </ul>
+            <button type="button" class="btn btn-gold" data-modal="broker" data-i="more_btn">للمزيد</button>
+          </div>
+          <div class="promo-slide">
+            <span class="promo-label" data-i="p4_lbl">تنويه رسمي</span>
+            <h3 data-i="p4_t">أمان القنوات والتواصل</h3>
+            <p data-i="p4_d">الدعم الرسمي الموحد على تيليجرام وواتساب وإنستجرام هو @mksystemsupport فقط.</p>
+            <ul class="promo-list">
+              <li data-i="p4_l1">• لا نبدأ بالتواصل أولاً ولا نطلب تحويلات</li>
+              <li data-i="p4_l2">• لا ندير محافظ نيابة عن الغير</li>
+            </ul>
+            <a class="btn btn-gold" href="#disclaimer" data-i="p4_btn">قراءة التنويه</a>
+          </div>
+          <div class="promo-slide">
+            <span class="promo-label" data-i="p5_lbl">تطوير وبرمجة</span>
+            <h3 data-i="p5_t">خبرة من 2005 وهندسة استراتيجيات</h3>
+            <p data-i="p5_d">تطوير استراتيجيات وأدوات مخصصة لـ MQL4/MQL5 وPine Script مع محاضرات وتدريب عملي مستمر.</p>
+            <ul class="promo-list">
+              <li data-i="p5_l1">• شهادتان في الأسواق المالية</li>
+              <li data-i="p5_l2">• فريق قيادي بخبرات متراكمة</li>
+            </ul>
+            <a class="btn btn-gold" href="#about" data-i="p5_btn">تعرف على القيادة</a>
+          </div>
+        </div>
+        <div class="promo-dots">
+          <button class="dot active" type="button" data-slide="0" aria-label="Slide 1"></button>
+          <button class="dot" type="button" data-slide="1" aria-label="Slide 2"></button>
+          <button class="dot" type="button" data-slide="2" aria-label="Slide 3"></button>
+          <button class="dot" type="button" data-slide="3" aria-label="Slide 4"></button>
+          <button class="dot" type="button" data-slide="4" aria-label="Slide 5"></button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 1) Services & Courses -->
+  <section id="services" class="container">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag" data-i="serv_tag">الأولوية الأولى</span>
+        <h2 data-i="serv_title">الخدمات والكورسات</h2>
+      </div>
+      <p data-i="serv_sub">اضغط على أي كورس أو خدمة لعرض التفاصيل ورابط الصفحة الداخلية الخاصة بها.</p>
+    </div>
+
+    <div class="course-spotlight">
+      <div>
+        <strong style="color:var(--gold); font-size:18px;" data-i="cs_t">برامجنا التعليمية المتخصصة</strong>
+        <p style="color:var(--muted); font-size:14px;" data-i="cs_d">اختر المسار المناسب لك واضغط عليه لمعرفة التفاصيل:</p>
+        <div class="course-pills">
+          <button type="button" class="course-pill" data-modal="course_system" data-i="cp1">نظام التداول المتكامل (الأكثر طلباً)</button>
+          <button type="button" class="course-pill" data-modal="course_smc" data-i="cp2">Smart Money &amp; HFT المتقدم</button>
+          <button type="button" class="course-pill" data-modal="course_stocks" data-i="cp3">كورس الأسهم</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="services-grid">
+      <article class="card">
+        <div class="icon-box">⚡</div>
+        <h3>VIP Signals</h3>
+        <p data-i="s2_d">قناة توصيات سكالبينج يومية ضمن القنوات الرسمية المعلنة.</p>
+        <button type="button" class="more-btn" data-modal="signals" data-i="more">للمزيد ←</button>
+      </article>
+      <article class="card">
+        <div class="icon-box">🔗</div>
+        <h3>Copy Trading</h3>
+        <p data-i="s3_d">نسخ صفقات مباشر ومجاني ومنظم عبر منظومتنا.</p>
+        <button type="button" class="more-btn" data-modal="copy" data-i="more">للمزيد ←</button>
+      </article>
+      <article class="card">
+        <div class="icon-box">🤖</div>
+        <h3 data-i="s4_t">Zigo, Nova &amp; Hero</h3>
+        <p data-i="s4_d">أنظمة التداول الآلي المجانية: مجموعة Zigo (5 إصدارات)، Nova، وHero.</p>
+        <button type="button" class="more-btn" data-modal="systems" data-i="more">للمزيد ←</button>
+      </article>
+      <article class="card">
+        <div class="icon-box">&lt;/&gt;</div>
+        <h3 data-i="s5_t">البرمجة الخاصة وشراكة الأفكار</h3>
+        <p data-i="s5_d">برمجة مؤشرات وأدوات مخصصة (MQL4/MQL5 وPine Script)، مع برنامج شراكة وتطوير للأفكار القوية بنظام نسب عادل.</p>
+        <button type="button" class="more-btn" data-modal="coding" data-i="more">للمزيد ←</button>
+      </article>
+      <article class="card">
+        <div class="icon-box">📊</div>
+        <h3 data-i="s6_t">التحليل والمتابعة</h3>
+        <p data-i="s6_d">قراءات فنية دورية من فريقنا مع روابط قناة التحليلات والجروب العام.</p>
+        <button type="button" class="more-btn" data-modal="analysis" data-i="more">للمزيد ←</button>
+      </article>
+      <article class="card">
+        <div class="icon-box">🎓</div>
+        <h3 data-i="s1_t">إرشاد ومحاضرات</h3>
+        <p data-i="s1_d">جلسات مراجعة الانضباط وتصحيح مسار الاستراتيجيات ومحاضرات تطبيقية مع فريق MK System Trading.</p>
+        <button type="button" class="more-btn" data-modal="mentorship" data-i="more">للمزيد ←</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- Live Chart -->
+  <section class="container">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag" data-i="ch_tag">متابعة حية</span>
+        <h2 data-i="ch_title">الشارت المباشر</h2>
+      </div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-tabs">
+        <button class="tab-btn active" type="button" data-symbol="OANDA:XAUUSD">الذهب (XAUUSD)</button>
+        <button class="tab-btn" type="button" data-symbol="CAPITALCOM:US100">النازداك (US100)</button>
+        <button class="tab-btn" type="button" data-symbol="CAPITALCOM:US30">الداو جونز (US30)</button>
+      </div>
+      <div id="tvContainer" style="height:420px;"></div>
+    </div>
+  </section>
+
+  <!-- 2) CEO First -->
+  <section id="about" class="container">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag" data-i="ab_tag">من نحن</span>
+        <h2 data-i="ab_title">الخبرة والقيادة</h2>
+      </div>
+    </div>
+    <div class="founder-box" data-modal="bio_ceo">
+      <img class="founder-img" src="assets/ceo.png" alt="محمد خليل" />
+      <div>
+        <h3 style="font-size:25px; margin-bottom:4px;">محمد خليل</h3>
+        <div style="color:var(--gold); font-size:13px; font-weight:700; margin-bottom:12px;">Founder &amp; CEO • MK System Trading</div>
+        <p style="color:var(--muted); margin-bottom:10px;">
+          متداول ومطوّر استراتيجيات ومحاضر في الأسواق المالية بخبرة عملية ممتدة منذ عام 2005. حاصل على شهادتين في الأسواق المالية، ونركز على بناء منهجيات واضحة وأنظمة عملية دون إدارة محافظ نيابة عن الغير.
+        </p>
+        <div class="creds-list">
+          <span class="cred-tag">خبرة من 2005</span>
+          <span class="cred-tag">شهادتان في الأسواق المالية</span>
+          <span class="cred-tag">مطور استراتيجيات</span>
+          <span class="cred-tag">محاضر ومدرب</span>
+        </div>
+        <button type="button" class="more-btn" style="margin-top:12px;" data-modal="bio_ceo">عرض الملف التعريفي ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3) Team Right After CEO -->
+  <section id="team" class="container">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag" data-i="team_tag">فريق العمل</span>
+        <h2 data-i="team_title">رؤساء الأقسام وفريق MK System Trading</h2>
+      </div>
+      <p data-i="team_sub">قيادات ذات باع طويل في السوق مدعومة بفريق التشغيل والربط وخدمة العملاء. اضغط على أي بطاقة لعرض النبذة.</p>
+    </div>
+    <div class="heads-grid">
+      <div class="head-card" data-modal="bio_sahar">
+        <img class="head-avatar" src="assets/head-research.jpg" alt="Dr. Sahar El-Nady" />
+        <h4>Dr. Sahar El-Nady</h4>
+        <div style="color:var(--gold); font-size:12.5px; font-weight:700;">رئيس قسم الأبحاث وتحليل الشارت (+15 سنة خبرة)</div>
+        <p style="color:var(--muted); font-size:13px; flex:1;">مرجع أساسي في قراءة الشارت والسيولة وإعداد التقارير الفنية والكمية بخبرة تتجاوز 15 عاماً في السوق.</p>
+        <button type="button" class="more-btn" data-modal="bio_sahar">عرض النبذة ←</button>
+      </div>
+      <div class="head-card" data-modal="bio_ahmed">
+        <img class="head-avatar" src="assets/head-systems.jpg" alt="Eng. Ahmed Osman" />
+        <h4>Eng. Ahmed Osman</h4>
+        <div style="color:var(--gold); font-size:12.5px; font-weight:700;">رئيس قسم تطوير أنظمة التداول (خبرة طويلة)</div>
+        <p style="color:var(--muted); font-size:13px; flex:1;">هندسة الاستراتيجيات الآلية، بناء الأدوات، واختبار الأداء والمنصات وفق معايير انضباط صارمة.</p>
+        <button type="button" class="more-btn" data-modal="bio_ahmed">عرض النبذة ←</button>
+      </div>
+      <div class="head-card" data-modal="bio_reem">
+        <img class="head-avatar" src="assets/head-ops.jpg" alt="Reem Ramadan" />
+        <h4>Reem Ramadan</h4>
+        <div style="color:var(--gold); font-size:12.5px; font-weight:700;">منسّق عام وتشغيل (Coordinator)</div>
+        <p style="color:var(--muted); font-size:13px; flex:1;">حلقة الوصل بين الأقسام والفرق والجداول؛ تنسّق المتابعة والروابط اليومية لضمان سلاسة التشغيل.</p>
+        <button type="button" class="more-btn" data-modal="bio_reem">عرض النبذة ←</button>
+      </div>
+    </div>
+    <div class="team-banner">
+      <div>
+        <div class="team-count">+13</div>
+        <div style="color:var(--muted); font-size:13.5px;" data-i="t_sub">أعضاء فريق العمل وخدمة العملاء</div>
+      </div>
+      <div style="color:#e5e7eb; font-size:13px;">خدمة عملاء • دعم أنظمة • تنسيق كورسات • جودة وتشغيل</div>
+    </div>
+  </section>
+
+  <!-- 4) Broker Partners After Team -->
+  <section id="partners" class="container">
+    <div class="sec-head">
+      <div>
+        <span class="sec-tag" data-i="pa_tag">التعاون المؤسسي</span>
+        <h2 data-i="pa_title">شركاء الوساطة</h2>
+      </div>
+      <p data-i="pa_sub">أضف أسماء وروابط الشركات المعتمدة للتعاون هنا.</p>
+    </div>
+    <div class="partners-grid">
+      <div class="partner-card">
+        <h4>شريك وساطة 01</h4>
+        <p>مناسب لتفعيل الأنظمة والخدمات المجانية حسب شروط الشركة.</p>
+      </div>
+      <div class="partner-card">
+        <h4>شريك وساطة 02</h4>
+        <p>دعم منصات MetaTrader وتنفيذ مستقر للأسواق المعتمدة.</p>
+      </div>
+      <div class="partner-card">
+        <h4>شريك وساطة 03</h4>
+        <p>خيارات حسابات متنوعة مع مراجعة الشروط قبل الربط.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact, Suggestions & Complaints Form -->
+  <section id="contact" class="container">
+    <div class="lead-box">
+      <div>
+        <span class="sec-tag" data-i="j_tag">تواصل معنا</span>
+        <h3 style="font-size:24px; margin-bottom:10px;" data-i="j_title">التواصل المباشر والاقتراحات والشكاوى</h3>
+        <p style="color:var(--muted); font-size:14px;" data-i="j_desc">
+          للاشتراكات والاستفسار السريع تواصل مباشرة مع الدعم الرسمي على تيليجرام وواتساب، ولإرسال رسالة أو اقتراح أو شكوى استخدم النموذج.
+        </p>
+
+        <div class="support-box">
+          <div style="color:var(--gold); font-weight:800; font-size:14px;">الدعم الرسمي الموحد: @mksystemsupport</div>
+          <div style="color:var(--muted); font-size:13px; margin-top:4px;">متاح على تيليجرام وواتساب معاً، بالإضافة إلى إنستجرام.</div>
+          <div class="social-row">
+            <a class="social-chip" href="https://t.me/mksystemsupport" target="_blank" rel="noopener">تيليجرام الدعم</a>
+            <a class="social-chip" href="https://wa.me/message/mksystemsupport" target="_blank" rel="noopener">واتساب الدعم</a>
+            <a class="social-chip" href="https://t.me/mksystemtrading" target="_blank" rel="noopener">قناة التحليلات / تيليجرام</a>
+            <a class="social-chip" href="https://instagram.com/mksystemsupport" target="_blank" rel="noopener">إنستجرام</a>
+            <a class="social-chip" href="https://www.tiktok.com/@mksystemtrading" target="_blank" rel="noopener">تيك توك</a>
+          </div>
+        </div>
+      </div>
+
+      <form class="lead-form" id="emailForm" data-endpoint="">
+        <div style="color:var(--gold); font-weight:800; font-size:14px;">نموذج التواصل والاقتراحات والشكاوى</div>
+        <input class="field" id="senderName" type="text" placeholder="الاسم" required />
+        <input class="field" id="senderEmail" type="email" placeholder="بريدك الإلكتروني" required />
+        <select class="field" id="senderService">
+          <option value="تواصل">تواصل</option>
+          <option value="اقتراح">اقتراح</option>
+          <option value="شكوى">شكوى</option>
+          <option value="الكورسات التعليمية">الكورسات التعليمية</option>
+          <option value="البرمجة وشراكة الأفكار">البرمجة وشراكة الأفكار</option>
+          <option value="Zigo, Nova & Hero">أنظمة Zigo / Nova / Hero</option>
+        </select>
+        <textarea class="field" id="senderMsg" rows="3" placeholder="اكتب رسالتك أو اقتراحك أو شكواك هنا..." required></textarea>
+        <button class="btn btn-gold" type="submit" data-i="j_btn">إرسال الرسالة</button>
+        <div id="emailStatus" style="font-size:13px; color:var(--gold); min-height:20px;"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Mandatory Disclaimer -->
+  <section id="disclaimer" class="container">
+    <div class="disclaimer-box">
+      <h3>إخلاء المسؤولية والتنبيهات الرسمية</h3>
+      <ul>
+        <li>التداول في أسواق المال ينطوي على مخاطر عالية وقد يؤدي إلى خسارة جزء من رأس المال أو كله، ولا يوجد ضمان للأرباح.</li>
+        <li>جميع المواد التعليمية والتحليلات تستند إلى التحليل الفني والكمي الخاص وتُقدَّم لأغراض تعليمية فقط وليست نصيحة استثمارية.</li>
+        <li>لا نقوم بإدارة أي محافظ استثمارية أو جمع أموال نيابة عن الغير.</li>
+        <li><strong>تنبيه أمني:</strong> نحن لا نطلب أي أموال أو تحويلات، ولا نبدأ بالتواصل مع أي شخص أولاً؛ أي حساب يفعل ذلك لا يمثلنا.</li>
+        <li>الدعم الرسمي (تيليجرام وواتساب): <strong>@mksystemsupport</strong> — القناة الرسمية: <strong>@mksystemtrading</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="container">
+    <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <div><strong style="color:var(--text)">MK System Trading</strong> • الدعم (تيليجرام/واتساب): @mksystemsupport • @mksystemtrading</div>
+      <div>mks-trading.net</div>
+    </div>
+  </footer>
+
+  <!-- Detail Modal (Temp + Inner Page Link) -->
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal">
+      <img class="modal-img" id="modalImg" src="" alt="" />
+      <h3 id="modalTitle"></h3>
+      <p id="modalBody"></p>
+      <div class="modal-note" id="modalNote">الدعم الرسمي متاح على تيليجرام وواتساب: @mksystemsupport</div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+        <a class="btn btn-gold" id="modalPageBtn" href="courses/trading-system.html">فتح الصفحة الكاملة</a>
+        <a class="btn btn-dark" href="https://t.me/mksystemsupport" target="_blank" rel="noopener">تيليجرام / واتساب الدعم</a>
+        <button type="button" class="btn btn-dark" id="modalCloseBtn">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll(".promo-slide");
+    const dots = document.querySelectorAll(".dot");
+    let slideIdx = 0;
+    function showSlide(n) {
+      slideIdx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("active", i === slideIdx));
+      dots.forEach((d, i) => d.classList.toggle("active", i === slideIdx));
+    }
+    dots.forEach(d => d.addEventListener("click", () => showSlide(Number(d.dataset.slide))));
+    setInterval(() => showSlide(slideIdx + 1), 6000);
+
+    const details = {
+      course_system: {
+        title: "نظام التداول المتكامل (الأكثر طلباً)",
+        body: "يركز على بناء سيستم وسيت أب تداول عملي ومنضبط لتحقيق نتائج من السوق وإدارة المخاطر بوضوح.",
+        page: "courses/trading-system.html"
+      },
+      course_smc: {
+        title: "Smart Money & HFT المتقدم",
+        body: "منهج متعمق في قراءة السيولة والهيكل الحقيقي للسوق ومفاهيم HFT بعيداً عن قوالب SMC/ICT المتداولة.",
+        page: "courses/smart-money-hft.html"
+      },
+      course_stocks: {
+        title: "كورس الأسهم",
+        body: "مخصص بالكامل لسوق الأسهم؛ يوضح آليات الشراء والبيع، اختيار الأسهم، وقراءة الحركة السعرية وإدارة الصفقة.",
+        page: "courses/stocks.html"
+      },
+      broker: {
+        title: "شركاء الوساطة",
+        body: "إطار تعاوني يوضح خيارات فتح الحساب والمزايا المتاحة مع كل شريك.",
+        page: "partners/brokers.html"
+      },
+      systems: {
+        title: "Zigo & Nova & Hero",
+        body: "أنظمة التداول الآلي المجانية: سلسلة Zigo (5 إصدارات)، بالإضافة إلى Nova وHero.",
+        page: "systems/bots.html"
+      },
+      signals: {
+        title: "VIP Signals",
+        body: "قناة توصيات سكالبينج يومية ضمن القنوات الرسمية المعلنة.",
+        page: "services/signals.html"
+      },
+      copy: {
+        title: "Copy Trading",
+        body: "آلية نسخ صفقات مباشرة ومجانية ومنظمة عبر منظومتنا.",
+        page: "services/copy-trading.html"
+      },
+      coding: {
+        title: "البرمجة الخاصة وشراكة الأفكار",
+        body: "برمجة مؤشرات وأدوات مخصصة (MQL4/MQL5 وPine Script)، بالإضافة إلى إمكانية تطوير ونشر الأفكار القوية بنظام نسب عادل يمنح صاحب الفكرة النسبة الأكبر.",
+        page: "services/custom-coding.html"
+      },
+      analysis: {
+        title: "التحليل والمتابعة",
+        body: "قراءات فنية دورية ينشرها فريقنا، مع روابط قناة التحليلات والجروب العام (أضف رابط الجروب العام عند جاهزيته).",
+        page: "services/analysis.html"
+      },
+      mentorship: {
+        title: "إرشاد ومحاضرات",
+        body: "جلسات مراجعة الانضباط وتصحيح مسار الاستراتيجيات ومحاضرات تطبيقية مع فريق MK System Trading.",
+        page: "services/mentorship.html"
+      },
+      bio_ceo: {
+        img: "assets/ceo.png",
+        title: "محمد خليل — Founder & CEO",
+        body: "متداول ومطوّر استراتيجيات ومحاضر في الأسواق المالية بخبرة عملية ممتدة منذ عام 2005. حاصل على شهادتين في الأسواق المالية، ويقود منظومة MK System Trading في التعليم والتحليل وهندسة الأنظمة.",
+        page: "team/mohamed-khalil.html"
+      },
+      bio_sahar: {
+        img: "assets/head-research.jpg",
+        title: "Dr. Sahar El-Nady — رئيس قسم الأبحاث وتحليل الشارت",
+        body: "خبرة تتجاوز 15 عاماً في تحليل الشارت والسيولة وإعداد التقارير الفنية والكمية ومتابعة الأسواق المالية.",
+        page: "team/sahar-el-nady.html"
+      },
+      bio_ahmed: {
+        img: "assets/head-systems.jpg",
+        title: "Eng. Ahmed Osman — رئيس قسم تطوير أنظمة التداول",
+        body: "خبرة طويلة في هندسة الاستراتيجيات الآلية، بناء الأدوات، واختبار الأداء والمنصات.",
+        page: "team/ahmed-osman.html"
+      },
+      bio_reem: {
+        img: "assets/head-ops.jpg",
+        title: "Reem Ramadan — منسّق عام وتشغيل (Coordinator)",
+        body: "حلقة الوصل بين الأقسام والفرق والجداول؛ تنسّق المتابعة والروابط اليومية لضمان سلاسة التشغيل.",
+        page: "team/reem-ramadan.html"
+      }
+    };
+
+    const modal = document.getElementById("infoModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalPageBtn = document.getElementById("modalPageBtn");
+    document.querySelectorAll("[data-modal]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = details[btn.dataset.modal];
+        if (!item) return;
+        document.getElementById("modalTitle").textContent = item.title;
+        document.getElementById("modalBody").textContent = item.body;
+        modalPageBtn.href = item.page;
+        if (item.img) {
+          modalImg.src = item.img;
+          modalImg.style.display = "block";
+        } else {
+          modalImg.style.display = "none";
+        }
+        modal.classList.add("open");
+      });
+    });
+    document.getElementById("modalCloseBtn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+    function loadTV(symbol) {
+      const box = document.getElementById("tvContainer");
+      box.innerHTML = "";
+      const iframe = document.createElement("iframe");
+      iframe.style.cssText = "width:100%;height:100%;border:0;border-radius:12px;";
+      iframe.src = `https://s.tradingview.com/widgetembed/?frameElementId=tv_frame&symbol=${encodeURIComponent(symbol)}&interval=60&theme=dark&style=1&timezone=Africa%2FCairo`;
+      box.appendChild(iframe);
+    }
+    loadTV("OANDA:XAUUSD");
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        loadTV(btn.dataset.symbol);
+      });
+    });
+
+    const OWNER_EMAIL = "khalilm012@gmail.com";
+    document.getElementById("emailForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const endpoint = form.dataset.endpoint.trim();
+      const name = document.getElementById("senderName").value.trim();
+      const email = document.getElementById("senderEmail").value.trim();
+      const service = document.getElementById("senderService").value;
+      const msg = document.getElementById("senderMsg").value.trim();
+      const status = document.getElementById("emailStatus");
+      const subject = `موقع ام كي سيستم تريدنج - ${service}`;
+
+      if (endpoint) {
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify({ _subject: subject, name, email, service, message: msg })
+          });
+          status.textContent = res.ok ? "تم إرسال رسالتك بنجاح." : "تعذر الإرسال، يمكنك المحاولة مرة أخرى أو مراسلة @mksystemsupport.";
+          if (res.ok) form.reset();
+          return;
+        } catch (_) {}
+      }
+      window.location.href = `mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`الاسم: ${name}\nالبريد: ${email}\nالنوع: ${service}\n\n${msg}`)}`;
+      status.textContent = "إذا لم يفتح برنامج البريد، أضف رابط Formspree في data-endpoint أو تواصل عبر @mksystemsupport.";
+    });
+
+    const en = {
+      dir: "ltr", lang: "en", btn: "AR",
+      brand_sub: "Complete Trading Ecosystem",
+      tb_badge: "Most Requested",
+      tb_text: "Complete Trading System Course — alongside Smart Money & HFT and Equities Courses.",
+      tb_link: "Learn More",
+      nav_services: "Services & Courses", nav_about: "About", nav_team: "Team", nav_partners: "Broker Partners", nav_disc: "Disclaimer", nav_cta: "Contact Us",
+      hero_pill: "Trading Ecosystem • MK System Trading",
+      hero_title: "A Complete Ecosystem for Education, <span>Analysis & Systems</span>",
+      hero_desc: "A professional environment uniting courses, VIP signals, copy trading, free automated systems (Zigo, Nova & Hero), and custom coding with clear risk disclosures.",
+      hero_cta1: "Learn More", hero_cta2: "Contact Us",
+      st1: "Trainees", st2: "Signal Members", st3: "Copy Traders", st4: "Advisory Sessions",
+      p1_lbl: "Most Requested", p1_t: "Complete Trading System",
+      p1_d: "Build a practical trading system and setup, alongside Smart Money & HFT and Equities courses.",
+      p1_l1: "• Practical focus on gold, indices & FX", p1_l2: "• Clear and direct execution",
+      p2_lbl: "Trading Systems", p2_t: "Zigo & Nova & Hero",
+      p2_d: "Complete free bot lineup: Zigo series (5 versions), plus Nova and Hero.",
+      p2_l1: "• No direct bot sales or upfront fees", p2_l2: "• Full details in the inner pages",
+      p3_lbl: "Broker Partners", p3_t: "Institutional Partnerships",
+      p3_d: "Broker collaboration providing free access to support tracks, copying, and tools.",
+      p3_l1: "• Choose the account structure that fits you", p3_l2: "• Clear terms before connecting",
+      p4_lbl: "Official Notice", p4_t: "Channel Security & Support",
+      p4_d: "Official support across Telegram & WhatsApp is @mksystemsupport only.",
+      p4_l1: "• We never initiate outreach or request funds", p4_l2: "• No third-party portfolio management",
+      p4_btn: "Read Notice",
+      p5_lbl: "Engineering", p5_t: "Experience Since 2005",
+      p5_d: "Strategy development for MQL4/MQL5 & Pine Script with ongoing courses and lectures.",
+      p5_l1: "• Two financial markets certifications", p5_l2: "• Veteran leadership team",
+      p5_btn: "Meet Leadership",
+      more_btn: "Learn More",
+      serv_tag: "Top Priority", serv_title: "Services & Courses",
+      serv_sub: "Click any course or service to view details and its inner page link.",
+      cs_t: "Our Specialized Educational Programs",
+      cs_d: "Choose a track and click to view details:",
+      cp1: "Complete Trading System (Top Demand)", cp2: "Advanced Smart Money & HFT", cp3: "Equities Course",
+      s1_t: "Mentorship & Lectures", s1_d: "Discipline reviews, strategy refinement, and practical lectures with MK System Trading.",
+      s2_d: "Daily scalping alerts across official channels.",
+      s3_d: "Structured, free direct trade copying inside our ecosystem.",
+      s4_t: "Zigo, Nova & Hero", s4_d: "Free automated systems: Zigo (5 versions), Nova, and Hero.",
+      s5_t: "Custom Coding & Idea Partnerships", s5_d: "Bespoke MQL4/MQL5 & Pine Script tools plus fair revenue-share partnerships for strong concepts.",
+      s6_t: "Analysis & Follow-Up", s6_d: "Periodic market reads with links to the analysis channel and public group.",
+      more: "Learn More ←",
+      ch_tag: "Live Feed", ch_title: "Live Chart",
+      ab_tag: "About Us", ab_title: "Experience & Leadership",
+      team_tag: "Team", team_title: "Department Heads & MK System Trading Team",
+      team_sub: "Seasoned leads backed by operations coordination and client support. Click any card for bio.",
+      t_sub: "Team members across client support & operations",
+      pa_tag: "Institutional Cooperation", pa_title: "Broker Partners",
+      pa_sub: "Add approved partner brokers and onboarding links here.",
+      j_tag: "Contact Us", j_title: "Direct Contact, Suggestions & Complaints",
+      j_desc: "For subscriptions and quick inquiries use @mksystemsupport on Telegram & WhatsApp; use the form for messages, suggestions, or complaints.",
+      j_btn: "Send Message"
+    };
+    const ar = {};
+    document.querySelectorAll("[data-i]").forEach(el => ar[el.dataset.i] = el.innerHTML);
+    let currentLang = "ar";
+    const langBtn = document.getElementById("langBtn");
+    langBtn.addEventListener("click", () => {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      document.documentElement.dir = currentLang === "en" ? en.dir : "rtl";
+      document.documentElement.lang = currentLang;
+      langBtn.textContent = currentLang === "en" ? en.btn : "EN";
+      document.querySelectorAll("[data-i]").forEach(el => {
+        const k = el.dataset.i;
+        el.innerHTML = currentLang === "en" ? en[k] : ar[k];
+      });
+    });
+  </script>
+</body>
+</html>
